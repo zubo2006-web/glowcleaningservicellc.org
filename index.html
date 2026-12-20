@@ -131,7 +131,22 @@ footer{background:#071a27;color:#9db8c6;padding:36px 0 calc(36px + max(env(safe-
 .callbar .q{border:1.5px solid rgba(255,255,255,.45);color:#fff}
 .callbar .w{background:#0e7c3e;color:#fff}
 body{padding-bottom:78px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.rate{padding:0 0 72px}
+.rate-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:38px 34px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.rate-card h2{margin-bottom:8px}
+.rate-card p{color:var(--mut);margin:0;max-width:30rem}
+.rate-box{text-align:center;min-width:280px}
+.stars{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.stars button{border:0;background:transparent;cursor:pointer;padding:6px;border-radius:12px;line-height:0}
+.stars button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.stars svg{width:42px;height:42px;fill:#d8e4e8;stroke:#b9ccd4;stroke-width:1.2;transition:fill .15s,transform .15s}
+.stars button.on svg{fill:var(--glow);stroke:#c99a00}
+.stars button:hover svg{transform:scale(1.12)}
+.rate-status{font-family:Archivo,sans-serif;font-weight:700;color:var(--navy);min-height:1.5em;margin:0 0 14px!important;max-width:none!important}
+.rate-btn{width:100%;justify-content:center}
+.rate-btn[aria-disabled="true"]{background:#c3d2da;color:#5a7180;pointer-events:none}
+@media(max-width:820px){.rate-card{grid-template-columns:1fr;padding:30px 22px}.rate-box{min-width:0}.rate{padding-bottom:54px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stars svg{transition:none}}
 </style>
 </head>
 <body>
@@ -185,6 +200,15 @@ body{padding-bottom:78px}}
 <section id="faq" style="padding-top:0"><div class="wrap faq">
 <h2 data-i="faqh"></h2><p class="sub" data-i="faqs"></p><div id="faqs"></div>
 </div></section>
+
+<section class="rate" id="rate"><div class="wrap"><div class="rate-card">
+<div><h2 data-i="rateh"></h2><p data-i="rates"></p></div>
+<div class="rate-box">
+<div class="stars" id="stars" role="radiogroup" aria-label="Star rating / Calificación con estrellas"></div>
+<p class="rate-status" id="rateStatus" aria-live="polite"></p>
+<a class="btn btn-wa rate-btn" id="rateBtn" href="https://wa.me/18569051417" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span id="rateBtnText"></span></a>
+</div>
+</div></div></section>
 
 <section class="quote" id="quote"><div class="wrap qgrid">
 <div>
@@ -241,6 +265,7 @@ faq:[["Do you clean houses?","Our focus is commercial: offices, retail, and smal
 ["What areas do you serve?","Cherry Hill and the surrounding South Jersey area. If you're a little farther out, call us — we'll tell you honestly whether we can cover your location on a reliable schedule."],
 ["Are you licensed and insured?","Yes. Glow Cleaning Service LLC is licensed and insured, so you can hand us the keys or code with confidence."],
 ["¿Puedo hablar en español?","Claro que sí. Llámenos al (856) 648-9069 y lo atendemos en español, de la primera llamada a la cotización."]],
+rateh:"Rate our service",rates:"Already a client? Tell us how we're doing. Pick your stars and send them to us on WhatsApp — it takes a few seconds, and it helps us keep every visit up to standard.",ratePick:"Tap a star to rate us",rateChosen:"You picked {x} out of 5 stars",rateBtn:"Send rating on WhatsApp",rateMsg:"Hi Glow Cleaning Service LLC, I rate your service {x} out of 5 stars.",starLabel:"{x} out of 5 stars",
 qh:"Get a quote for your space",qs:"The fastest way is a call or a WhatsApp message. Prefer writing it out? Send the form and we'll reply to set up the walkthrough.",
 ph:"Call or text",em:"Email",ar:"Service area",arb:"Cherry Hill & South Jersey, NJ",
 fh:"Request a walkthrough",fhh:"A few details are enough — we'll take it from there.",
@@ -280,6 +305,7 @@ faq:[["¿Limpian casas?","Nuestro enfoque es comercial: oficinas, tiendas y nego
 ["¿Qué zonas atienden?","Cherry Hill y los alrededores del sur de New Jersey. Si está un poco más lejos, llámenos: le diremos con honestidad si podemos cubrir su ubicación con un horario confiable."],
 ["¿Tienen licencia y seguro?","Sí. Glow Cleaning Service LLC tiene licencia y seguro, para que nos entregue las llaves o el código con confianza."],
 ["Can we speak in English?","Of course. Call (856) 648-9069 and we'll help you in English, from the first call to the written quote."]],
+rateh:"Califica nuestro servicio",rates:"¿Ya es cliente? Cuéntenos cómo lo estamos haciendo. Elija sus estrellas y envíelas por WhatsApp: toma unos segundos y nos ayuda a mantener cada visita al mejor nivel.",ratePick:"Toque una estrella para calificarnos",rateChosen:"Eligió {x} de 5 estrellas",rateBtn:"Enviar calificación por WhatsApp",rateMsg:"Hola Glow Cleaning Service LLC, califico su servicio con {x} de 5 estrellas.",starLabel:"{x} de 5 estrellas",
 qh:"Pida una cotización para su espacio",qs:"Lo más rápido es llamar o escribirnos por WhatsApp. ¿Prefiere dejarlo por escrito? Envíe el formulario y le respondemos para agendar la visita.",
 ph:"Llamada o texto",em:"Correo",ar:"Zona de servicio",arb:"Cherry Hill y el sur de New Jersey",
 fh:"Solicitar una visita",fhh:"Con unos pocos datos basta; nosotros seguimos desde ahí.",
@@ -293,6 +319,22 @@ subject:"Solicitud de cotización — Glow Cleaning Service LLC",
 labels:{name:"Nombre",business:"Negocio",phone:"Teléfono",city:"Ciudad",type:"Tipo de espacio",freq:"Frecuencia",notes:"Notas"}}};
 var lang="en";
 var ck='<svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="m8 12.5 2.6 2.6L16 9.5"/></svg>';
+var rating=0;
+var starSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95z"/></svg>';
+function renderRate(){var d=T[lang];var box=document.getElementById("stars");box.innerHTML="";
+for(var i=1;i<=5;i++){(function(n){var b=document.createElement("button");b.type="button";b.setAttribute("role","radio");
+b.setAttribute("aria-checked",rating===n?"true":"false");b.setAttribute("aria-label",d.starLabel.replace("{x}",n));
+if(n<=rating)b.className="on";b.innerHTML=starSvg;
+b.addEventListener("click",function(){rating=n;renderRate();});
+b.addEventListener("mouseenter",function(){paintStars(n);});
+b.addEventListener("mouseleave",function(){paintStars(rating);});
+box.appendChild(b);})(i);}
+document.getElementById("rateStatus").textContent=rating?d.rateChosen.replace("{x}",rating):d.ratePick;
+document.getElementById("rateBtnText").textContent=d.rateBtn;
+var btn=document.getElementById("rateBtn");
+if(rating){btn.removeAttribute("aria-disabled");btn.href="https://wa.me/18569051417?text="+encodeURIComponent(d.rateMsg.replace("{x}",rating));}
+else{btn.setAttribute("aria-disabled","true");btn.href="https://wa.me/18569051417";}}
+function paintStars(n){var bs=document.getElementById("stars").children;for(var i=0;i<bs.length;i++)bs[i].className=(i<n)?"on":"";}
 function setLang(l){lang=l;var d=T[l];document.documentElement.lang=l;
 document.querySelectorAll("[data-i]").forEach(function(e){var k=e.getAttribute("data-i");if(d[k]!=null)e.innerHTML=d[k];});
 document.getElementById("svc").innerHTML=d.services.map(function(s,i){return '<div class="row"><span class="n">0'+(i+1)+'</span><h3>'+s[0]+'</h3><div class="d"><p>'+s[1]+'</p><ul>'+s[2].map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul></div></div>";}).join("");
@@ -301,6 +343,7 @@ document.getElementById("steps").innerHTML=d.steps.map(function(s,i){return '<di
 document.getElementById("chips").innerHTML=d.chips.map(function(c){return "<span>"+c+"</span>";}).join("");
 document.getElementById("faqs").innerHTML=d.faq.map(function(q){return "<details><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>";}).join("");
 document.querySelectorAll(".wa-link").forEach(function(a){a.href="https://wa.me/18569051417?text="+encodeURIComponent(d.waMsg);});
+renderRate();
 document.getElementById("btnEn").setAttribute("aria-pressed",l==="en");
 document.getElementById("btnEs").setAttribute("aria-pressed",l==="es");
 document.title=l==="es"?"Glow Cleaning Service LLC — Limpieza comercial en Cherry Hill, NJ":"Glow Cleaning Service LLC — Commercial Cleaning in Cherry Hill, NJ";}
